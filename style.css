@@ -513,6 +513,10 @@ a.btn:hover {
   font-size: 0.94rem;
 }
 
+#experience .entry p + p {
+  margin-top: 8px;
+}
+
 .entry-date {
   flex: none;
   color: var(--text-faint);
@@ -537,6 +541,16 @@ a.btn:hover {
 }
 
 /* Responsive */
+
+@media (max-width: 800px) {
+  .role span {
+    display: block;
+  }
+
+  .role .sep {
+    display: none;
+  }
+}
 
 @media (max-width: 760px) {
   .hero {
@@ -569,14 +583,6 @@ a.btn:hover {
     margin: 8px 0 0;
     font-size: 0.93rem;
     line-height: 1.5;
-  }
-
-  .role span {
-    display: block;
-  }
-
-  .role .sep {
-    display: none;
   }
 
   .hero-bio {
@@ -631,6 +637,28 @@ a.btn:hover {
 
   .topbar nav a {
     font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topbar nav a,
+  .role {
+    font-size: 0.82rem;
+  }
+
+  .hero {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  h1 {
+    font-size: 1.62rem;
   }
 }
 

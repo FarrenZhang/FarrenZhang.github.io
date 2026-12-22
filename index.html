@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Feiyuan Zhang · HKUST CSE</title>
-  <meta name="description" content="Feiyuan Zhang, Ph.D. student at HKUST CSE and research intern at Tencent Hy, studies agent reinforcement learning, RL scaling, and training infrastructure.">
+  <meta name="description" content="Feiyuan Zhang studies reinforcement learning for long-horizon agents, RL scaling, and training infrastructure at HKUST and Tencent Hy.">
   <meta name="author" content="Feiyuan Zhang">
   <meta name="google-site-verification" content="2GMsIMxsybYM4CijWNC9gGz_cuMvYdkg8liR5p-0PkI">
   <meta name="color-scheme" content="light dark">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://farrenzhang.github.io/">
   <meta property="og:title" content="Feiyuan Zhang">
-  <meta property="og:description" content="Ph.D. student at HKUST CSE and research intern at Tencent Hy working on long-horizon agents, RL scaling, and training infrastructure.">
+  <meta property="og:description" content="Ph.D. student at HKUST and research intern at Tencent Hy. Research interests include long-horizon agents, RL scaling, and training infrastructure.">
   <meta property="og:image" content="https://farrenzhang.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Portrait of Feiyuan Zhang">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,23 +88,21 @@
 
       <div class="hero-bio">
         <p>
-          I am a Ph.D. student in the <a href="https://cse.hkust.edu.hk/">Department of Computer Science and Engineering</a>
-          at the <a href="https://hkust.edu.hk/">Hong Kong University of Science and Technology (HKUST)</a>,
-          advised by <a href="https://www.cse.ust.hk/~kaichen/">Prof. Kai Chen</a> in the <a href="https://ising.cse.ust.hk/">iSING Lab</a>.
-          I earned my M.Phil. at HKUST CSE under Prof. Chen and my B.S. in Applied Mathematics
-          at <a href="https://www.nwpu.edu.cn/">Northwestern Polytechnical University</a>.
+          I’m a Ph.D. student in <a href="https://cse.hkust.edu.hk/">Computer Science and Engineering</a>
+          at <a href="https://hkust.edu.hk/">HKUST</a>, advised by
+          <a href="https://www.cse.ust.hk/~kaichen/">Prof. Kai Chen</a> in the <a href="https://ising.cse.ust.hk/">iSING Lab</a>.
         </p>
         <p>
-          My research focuses on <strong>agent reinforcement learning</strong>, <strong>RL scaling</strong>,
-          and <strong>training infrastructure</strong>. I study how to improve the capabilities of
-          long-horizon agents and how to translate increased training compute into faster learning
-          through <strong>algorithm–system co-design</strong>.
+          My research focuses on <strong>reinforcement learning (RL) for long-horizon agents</strong>.
+          I’m particularly interested in how agents keep track of their progress across context windows.
+          My work on <strong>RL scaling</strong> explores how to co-design algorithms and <strong>training infrastructure</strong>
+          so that agents can use additional compute to reach a performance target sooner.
         </p>
         <p>
-          I am a research intern on the RL Team of the Foundation Model Department at
-          <a href="https://hy.tencent.ai/">Tencent Hy</a> (formerly Tencent Hunyuan) through the
-          <a href="https://join.qq.com/qingyun.html">Tencent Qingyun Program</a>.
-          I work on long-horizon and multi-agent RL, asynchronous training, and scalable rollout infrastructure.
+          At <a href="https://hy.tencent.ai/">Tencent Hy</a> (formerly Tencent Hunyuan), I’m a research intern
+          in the <a href="https://join.qq.com/qingyun.html">Qingyun Talent Program</a>.
+          I work on RL for long-horizon tasks and multi-agent collaboration. I also help build
+          systems for asynchronous training and large-scale rollouts.
         </p>
         <ul class="contact">
           <li><a href="mailto:fzhangax@connect.ust.hk"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
@@ -116,15 +114,21 @@
     </section>
 
     <div id="publications">
-      <section>
-        <h2>Tech Report</h2>
+      <section id="rl-scaling">
+        <h2>Technical Report</h2>
         <article class="pub pub-featured">
-          <div class="pub-tag"><span class="badge badge-solid">Tech Report</span></div>
+          <div class="pub-tag"><span class="badge badge-solid">RL Scaling</span></div>
           <div class="pub-body">
             <h3 class="pub-title"><a href="https://arxiv.org/pdf/2608.29296">When Do Larger Batches Help Scale LLM Reinforcement Learning?</a></h3>
             <p class="pub-authors">Ziniu Li, Jinbo Wang, Guanhua Huang, <strong>Feiyuan Zhang</strong>, Pengbo Li, Alex Chen</p>
             <p class="pub-venue">Tencent Hy · arXiv:2608.29296, 2026</p>
-            <p class="pub-tldr">A larger batch shortens wall-clock time-to-target only when its throughput gain exceeds its samples-to-target penalty. In GRPO, pairing larger batches with learning-rate retuning reduces time-to-target by up to 29%.</p>
+            <p class="pub-tldr">
+              Larger batches can increase the number of samples needed to reach a performance target.
+              They save time only if throughput rises by a larger percentage.
+              In PPO, quadrupling the batch size yielded 2.29× the generation throughput on the same hardware.
+              In GRPO, larger batches cut the time to reach the target by up to 29% when we retuned the learning rate.
+              Without retuning, training took longer.
+            </p>
             <p class="links">
               <a class="btn" href="https://arxiv.org/pdf/2608.29296"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>arXiv</a>
               <a class="btn" href="https://hy.tencent.ai/research/100116"><svg class="icon" aria-hidden="true"><use href="#i-blog"/></svg>Blog</a>
@@ -143,9 +147,10 @@
           <div class="pub-body">
             <h3 class="pub-title"><a href="https://openreview.net/forum?id=FPJ4b4JwEE">Canopy: Tree-Aware Rollout Scheduling for Agent Reinforcement Learning</a></h3>
             <p class="pub-authors"><strong>Feiyuan Zhang</strong>, Pengbo Li, Ziniu Li, Yuhao Jiang, Di Chai, Han Tian, Junhao Wang, Taiqiang Wu, Guanhua Huang, Chaoliang Zeng, Yihao Liu, Kai Chen</p>
-            <p class="pub-venue">Conference on Neural Information Processing Systems (NeurIPS 2026), Main Conference</p>
+            <p class="pub-venue">Conference on Neural Information Processing Systems (NeurIPS 2026) · Main conference</p>
+            <p class="pub-tldr">Canopy routes trajectories with a shared prefix to the same vLLM instance. Across five synthetic workloads, it completed rollout steps 1.6–3.6× faster than verl.</p>
             <p class="links">
-              <a class="btn" href="https://openreview.net/forum?id=FPJ4b4JwEE"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+              <a class="btn" href="https://openreview.net/forum?id=FPJ4b4JwEE"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>OpenReview</a>
               <a class="btn" href="https://github.com/FarrenZhang/canopy-rl"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
             </p>
           </div>
@@ -157,8 +162,9 @@
             <h3 class="pub-title"><a href="https://doi.org/10.1145/3828523.3857100">PrefixFlow: Training-Time KV Caching for Schedule-Level Prefix Reuse in LLM RL Training</a></h3>
             <p class="pub-authors">Pengbo Li, <strong>Feiyuan Zhang</strong>, Guangming Sheng, Guangxin He, Di Chai, Ziniu Li, Taiqiang Wu, Han Tian, Wenyu Mao, Binhang Yuan, Kai Chen</p>
             <p class="pub-venue">ACM SIGOPS Annual Technical Conference (ATC 2026)</p>
+            <p class="pub-tldr">PrefixFlow reuses the KV cache for a shared prefix across microbatches. On a RAG workload with long prefixes, it sped up end-to-end RL training steps by 1.90× and actor updates by 6.1×.</p>
             <p class="links">
-              <a class="btn" href="https://doi.org/10.1145/3828523.3857100"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+              <a class="btn" href="https://doi.org/10.1145/3828523.3857100"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>ACM Digital Library</a>
               <a class="btn" href="assets/papers/prefixflow-atc26.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Camera-ready PDF</a>
               <span class="btn is-disabled" aria-disabled="true" title="Coming soon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code<span class="soon">Soon</span></span>
             </p>
@@ -171,8 +177,9 @@
             <h3 class="pub-title"><a href="https://openreview.net/forum?id=eshXwEnENV">Unlocking Full Efficiency of Token Filtering in Large Language Model Training</a></h3>
             <p class="pub-authors">Di Chai, Pengbo Li, <strong>Feiyuan Zhang</strong>, Yilun Jin, Han Tian, Kaiqiang Xu, Binhang Yuan, Dian Shen, Junxue Zhang, Kai Chen</p>
             <p class="pub-venue">International Conference on Learning Representations (ICLR 2026)</p>
+            <p class="pub-tldr">Centrifuge converts sparse matrix multiplications into smaller dense ones during backpropagation. With 50% of tokens filtered out, it cut end-to-end training time by up to 34.7% without reducing model quality.</p>
             <p class="links">
-              <a class="btn" href="https://openreview.net/forum?id=eshXwEnENV"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+              <a class="btn" href="https://openreview.net/forum?id=eshXwEnENV"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>OpenReview</a>
               <a class="btn" href="https://github.com/Di-Chai/Centrifuge"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
             </p>
           </div>
@@ -184,8 +191,9 @@
             <h3 class="pub-title"><a href="https://openreview.net/forum?id=xJEScMPenl">HAI-Agent: Improving Long Horizon Software Engineering with Handoff Interventions</a></h3>
             <p class="pub-authors">Junhao Wang, Evander Yang, Zenan Xu, Taiqiang Wu, <strong>Feiyuan Zhang</strong>, Michael R. Lyu</p>
             <p class="pub-venue">Conference on Language Modeling (COLM 2026)</p>
+            <p class="pub-tldr">HAI-Agent helps software engineering agents catch errors at handoffs. It checks task descriptions before delegation, prompts agents to review their work, and independently verifies the results.</p>
             <p class="links">
-              <a class="btn" href="https://openreview.net/forum?id=xJEScMPenl"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+              <a class="btn" href="https://openreview.net/forum?id=xJEScMPenl"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>OpenReview</a>
             </p>
           </div>
         </article>
@@ -196,11 +204,12 @@
             <h3 class="pub-title"><a href="https://openreview.net/forum?id=PXBOsYM7YY">Φ-Bench: Can Large Language Models Engineer the Infrastructure That Powers Them?</a></h3>
             <p class="pub-authors">Leilei Ding*, Shumin Wang*, Yuting Huang*, Fanqi Wan, Yinmin Zhang, Qi Han, Yiming Xu, <strong>Feiyuan Zhang</strong>, Xiaomeng Chu, Guoliang You, Wuyang Zhang, Daxin Jiang, Yanyong Zhang</p>
             <p class="pub-venue">International Conference on Learning Representations (ICLR 2027) <span class="note">· * Equal contribution</span></p>
+            <p class="pub-tldr">Φ-Bench uses 85 tasks drawn from real LLM training and inference codebases to test how well agents build and optimize AI systems.</p>
             <p class="links">
-              <a class="btn" href="https://openreview.net/forum?id=PXBOsYM7YY"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+              <a class="btn" href="https://openreview.net/forum?id=PXBOsYM7YY"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>OpenReview</a>
               <a class="btn" href="https://arxiv.org/abs/2609.10226"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>arXiv</a>
               <a class="btn" href="https://github.com/one2piece2hello/faibench_Frontier_InfraBench"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
-              <a class="btn" href="https://faibench.org/"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+              <a class="btn" href="https://faibench.org/"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Project page</a>
             </p>
           </div>
         </article>
@@ -209,7 +218,7 @@
 
     <section id="models">
       <h2>Model Contributions</h2>
-      <p class="section-lead">Open-source Tencent Hy models I have contributed to.</p>
+      <p class="section-lead">I helped train and evaluate these open-source models at Tencent.</p>
       <div class="models">
         <article class="model">
           <div class="model-head">
@@ -224,7 +233,7 @@
         </article>
         <article class="model">
           <div class="model-head">
-            <h3>Hy4 flash</h3>
+            <h3>Hy4-flash</h3>
             <span class="model-date">Nov 2026</span>
           </div>
           <p class="model-spec">220B MoE · 12B active</p>
@@ -235,7 +244,7 @@
         </article>
         <article class="model">
           <div class="model-head">
-            <h3>Hy4 preview</h3>
+            <h3>Hy4-preview</h3>
             <span class="model-date">Aug 2026</span>
           </div>
           <p class="model-spec">770B MoE · 49B active</p>
@@ -257,7 +266,7 @@
         </article>
         <article class="model">
           <div class="model-head">
-            <h3>Hy3 preview</h3>
+            <h3>Hy3-preview</h3>
             <span class="model-date">Apr 2026</span>
           </div>
           <p class="model-spec">295B MoE · 21B active</p>
@@ -275,10 +284,18 @@
         <li class="entry">
           <div>
             <h3>Research Intern, Tencent Hy</h3>
-            <p>RL Team, Foundation Model Department · <a href="https://join.qq.com/qingyun.html">Tencent Qingyun Program</a></p>
-            <p>I build training infrastructure for long-horizon and multi-agent RL. My work on RL scaling examines how batch size affects rollout throughput and the time spent on policy updates.</p>
+            <p>RL Algorithm Team, Foundation Model Department · <a href="https://join.qq.com/qingyun.html">Qingyun Talent Program</a></p>
+            <p>
+              I adapted PPO and GRPO to train agents on trajectories that span multiple context windows.
+              I also built runtime components for multi-agent RL and optimized distributed rollouts.
+            </p>
+            <p>
+              For our <a href="#rl-scaling">report on RL scaling</a>, I analyzed how rollout generation time and policy
+              update time vary with batch size. I’m now studying how rollout and training settings affect
+              learning efficiency in asynchronous agent RL.
+            </p>
           </div>
-          <span class="entry-date">2025 – Present</span>
+          <span class="entry-date">Sep 2025 – Present</span>
         </li>
       </ul>
     </section>
@@ -289,21 +306,21 @@
         <li class="entry">
           <div>
             <h3>Ph.D. in Computer Science and Engineering</h3>
-            <p>The Hong Kong University of Science and Technology · Advisor: Prof. Kai Chen</p>
+            <p><a href="https://hkust.edu.hk/">The Hong Kong University of Science and Technology</a> · Advised by Prof. Kai Chen</p>
           </div>
-          <span class="entry-date">2025 – Present</span>
+          <span class="entry-date">2025 – 2028 (expected)</span>
         </li>
         <li class="entry">
           <div>
             <h3>M.Phil. in Computer Science and Engineering</h3>
-            <p>The Hong Kong University of Science and Technology · Advisor: Prof. Kai Chen</p>
+            <p><a href="https://hkust.edu.hk/">The Hong Kong University of Science and Technology</a> · Advised by Prof. Kai Chen</p>
           </div>
           <span class="entry-date">2023 – 2025</span>
         </li>
         <li class="entry">
           <div>
-            <h3>B.S. in Applied Mathematics</h3>
-            <p>Northwestern Polytechnical University</p>
+            <h3>B.S. in Mathematics and Applied Mathematics</h3>
+            <p><a href="https://www.nwpu.edu.cn/">Northwestern Polytechnical University</a></p>
           </div>
           <span class="entry-date">2017 – 2021</span>
         </li>
