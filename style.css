@@ -651,6 +651,7 @@ a.btn:hover {
 
 @media (max-width: 420px) {
   .contact {
+    max-width: 22rem;
     gap: 8px;
   }
 
@@ -672,20 +673,6 @@ a.btn:hover {
   .contact a,
   .role {
     font-size: 0.82rem;
-  }
-
-  .contact {
-    gap: 8px 4px;
-  }
-
-  .contact a {
-    gap: 4px;
-    padding: 9px 5px;
-  }
-
-  .contact .icon {
-    width: 1em;
-    height: 1em;
   }
 
   .hero {
